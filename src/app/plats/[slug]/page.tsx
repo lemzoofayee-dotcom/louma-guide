@@ -27,6 +27,12 @@ function seoTitle(nom: string, sousTitre?: string | null): string {
   return avecSousTitre.length <= 54 ? avecSousTitre : `${base} Recette et ingredients`;
 }
 
+const ARTICLES_BOUTIQUE: Record<string, string> = {
+  mafe: "recette-mafe-senegalais",
+  thiakry: "thiakry-degue-dessert-senegalais",
+  "bouye-jus": "recette-jus-de-bouye",
+};
+
 export async function generateMetadata({
   params,
 }: {
@@ -38,11 +44,14 @@ export async function generateMetadata({
   const wolof =
     dish.name_wolof && dish.name_wolof !== dish.name ? ` (${dish.name_wolof})` : "";
   const url = `https://guide.seggfaye.com/plats/${slug}`;
+  // Plats qui ont un article complet sur la boutique : l'article est la page de référence
+  // (Google n'indexait pas l'article car la fiche du guide le doublonnait — GSC 21/12/2026)
+  const canonical = ARTICLES_BOUTIQUE[slug] ? `https://seggfaye.com/blog/${ARTICLES_BOUTIQUE[slug]}.html` : url;
   return {
     // « c'est quoi ? » repond a la requete reelle : les gens tapent le nom du plat seul
     title: seoTitle(`${dish.name}${wolof}`, dish.subtitle),
     description: dish.description,
-    alternates: { canonical: url },
+    alternates: { canonical },
     openGraph: {
       title: `${dish.name} - recette et produits`,
       description: dish.description,
