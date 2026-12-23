@@ -406,7 +406,7 @@ function ProductIngredient({
           {p.price.toFixed(2).replace(".", ",")} &euro;
         </span>
         <a
-          href={p.seggfaye_url}
+          href={p.seggfaye_url?.replace("//www.", "//").replace("/yaye-boye.html", "/yaboye.html")}
           target="_blank"
           rel="noopener noreferrer"
           className="text-[0.6rem] font-bold bg-green text-white px-2.5 py-1 rounded-full hover:brightness-110 transition whitespace-nowrap"
