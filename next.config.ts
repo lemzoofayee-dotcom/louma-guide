@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/plats/sauce-thieboudienne", destination: "/plats/thiebou-diaga", permanent: true },
+      { source: "/plats/basse-salte", destination: "/plats/basse-sale", permanent: true },
+      { source: "/produits/keciax", destination: "/produits/kethiakh", permanent: true },
     ];
   },
   images: {
